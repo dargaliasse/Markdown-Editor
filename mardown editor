@@ -8,16 +8,47 @@ def markdown_editing():
         "ordered-list", "unordered-list", "new-line"
     }
 
+    def formatting(text, formatter_choice, level=None):
+        formatting_dict = {
+        "plain": lambda x: x,
+        "bold": lambda x: f"**{x}**",
+        "italic": lambda x: f"*{x}*",
+        "header": lambda x: "#" * level + " " + x + "\n",
+        "link": lambda x: f"[{x}](https://www.google.com)",
+        "inline-code": lambda x: f"`{x}`",
+        "ordered-list": lambda x: f"1. {x}",
+        "unordered-list": lambda x: f"- {x}",
+        "new-line": lambda x: f"\n{x}",
+    }
+        return formatting_dict[formatter_choice](text)
+
+    accumulated_text = ""
+
     while True:
         user_choice = input("Choose a formatter: ")
 
         if user_choice == "!help":
             help_printing()
             continue
+
         if user_choice == "!done":
+            print(accumulated_text)
             break
+
         if user_choice not in valid:
             print("Unknown formatting type or command.")
             continue
+
+        level = None
+        if user_choice == "header":
+            while True:
+                level = int(input("Enter header level: "))
+                if 1 <= level <= 6:
+                    break
+                print("The level should be within the range of 1 to 6")
+
+        text = input("Enter text: ")
+        accumulated_text += formatting(text, user_choice, level)
+        print(accumulated_text)
 
 markdown_editing()
