@@ -1,12 +1,23 @@
 def markdown_editing():
-    print("""# John Lennon
-or ***John Winston Ono Lennon*** was one of *The Beatles*.
-Here are the songs he wrote I like the most:
-- Imagine
-- Norwegian Wood
-- Come Together
-- In My Life
--  ~~Hey Jude~~ (that was *McCartney*)
-""")
+    def help_printing():
+        print("Available formatters: plain bold italic header link inline-code ordered-list unordered-list new-line")
+        print("Special commands: !help !done")
+
+    valid = {
+        "plain", "bold", "italic", "header", "link", "inline-code",
+        "ordered-list", "unordered-list", "new-line"
+    }
+
+    while True:
+        user_choice = input("Choose a formatter: ")
+
+        if user_choice == "!help":
+            help_printing()
+            continue
+        if user_choice == "!done":
+            break
+        if user_choice not in valid:
+            print("Unknown formatting type or command.")
+            continue
 
 markdown_editing()
