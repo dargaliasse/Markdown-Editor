@@ -4,25 +4,33 @@ def markdown_editing():
         print("Special commands: !help !done")
 
     valid = {
-        "plain", "bold", "italic", "header", "link", "inline-code",
-        "ordered-list", "unordered-list", "new-line"
+        "plain", "bold", "italic", "header",
+        "link", "inline-code", "ordered-list",
+        "unordered-list", "new-line"
     }
 
-    def formatting(text, formatter_choice, level=None):
-        formatting_dict = {
-        "plain": lambda x: x,
-        "bold": lambda x: f"**{x}**",
-        "italic": lambda x: f"*{x}*",
-        "header": lambda x: "#" * level + " " + x + "\n",
-        "link": lambda x: f"[{x}](https://www.google.com)",
-        "inline-code": lambda x: f"`{x}`",
-        "ordered-list": lambda x: f"1. {x}",
-        "unordered-list": lambda x: f"- {x}",
-        "new-line": lambda x: f"\n{x}",
-    }
-        return formatting_dict[formatter_choice](text)
+    def plain(text):
+        return text
 
-    accumulated_text = ""
+    def bold(text):
+        return f"**{text}**"
+
+    def italic(text):
+        return f"*{text}*"
+
+    def header(level, text):
+        return "#" * level + " " + text + "\n"
+
+    def link(label, url):
+        return f"[{label}]({url})"
+
+    def inline_code(text):
+        return f"`{text}`"
+
+    def new_line():
+        return "\n"
+
+    accumulated = ""
 
     while True:
         user_choice = input("Choose a formatter: ")
@@ -32,23 +40,44 @@ def markdown_editing():
             continue
 
         if user_choice == "!done":
-            print(accumulated_text)
+            print(accumulated)
             break
 
         if user_choice not in valid:
             print("Unknown formatting type or command.")
             continue
 
-        level = None
-        if user_choice == "header":
+        if user_choice == "plain":
+            accumulated += plain(input("Enter text: "))
+
+        elif user_choice == "bold":
+            accumulated += bold(input("Enter text: "))
+
+        elif user_choice == "italic":
+            accumulated += italic(input("Enter text: "))
+
+        elif user_choice == "header":
             while True:
                 level = int(input("Enter header level: "))
                 if 1 <= level <= 6:
                     break
                 print("The level should be within the range of 1 to 6")
 
-        text = input("Enter text: ")
-        accumulated_text += formatting(text, user_choice, level)
-        print(accumulated_text)
+            text = input("Enter text: ")
+            accumulated += header(level, text)
+
+        elif user_choice == "link":
+            label = input("Enter label: ")
+            url = input("Enter URL: ")
+            accumulated += link(label, url)
+
+        elif user_choice == "inline-code":
+            accumulated += inline_code(input("Enter text: "))
+
+        elif user_choice == "new-line":
+            accumulated += new_line()
+
+        print(accumulated)
+
 
 markdown_editing()
