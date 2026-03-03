@@ -9,6 +9,20 @@ def markdown_editing():
         "unordered-list", "new-line"
     }
 
+    def ordered_list(number_of_rows):
+        ordered_formated_list = []
+        for i in range(number_of_rows):
+            elementi = input(f"Row #{i + 1}: ")
+            ordered_formated_list.append(f"{i + 1}. {elementi}")
+        return "\n".join(ordered_formated_list)
+
+    def unordered_list(number_of_rows):
+        unordered_formated_list = []
+        for i in range(number_of_rows):
+            elementi = input(f"Row #{i + 1}: ")
+            unordered_formated_list.append(f"- {elementi}")
+        return "\n".join(unordered_formated_list)
+
     def plain(text):
         return text
 
@@ -62,7 +76,6 @@ def markdown_editing():
                 if 1 <= level <= 6:
                     break
                 print("The level should be within the range of 1 to 6")
-
             text = input("Enter text: ")
             accumulated += header(level, text)
 
@@ -76,6 +89,24 @@ def markdown_editing():
 
         elif user_choice == "new-line":
             accumulated += new_line()
+
+        elif user_choice == "ordered-list":
+            while True:
+                number_of_rows = int(input("Enter number of rows: "))
+                if number_of_rows < 1:
+                    print("The number of rows should be greater than 0")
+                else:
+                    break
+            accumulated += ordered_list(number_of_rows) + "\n"
+
+        elif user_choice == "unordered-list":
+            while True:
+                number_of_rows = int(input("Enter number of rows: "))
+                if number_of_rows < 1:
+                    print("The number of rows should be greater than 0")
+                else:
+                    break
+            accumulated += unordered_list(number_of_rows) + "\n"
 
         print(accumulated)
 
