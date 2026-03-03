@@ -53,8 +53,10 @@ def markdown_editing():
             help_printing()
             continue
 
+
         if user_choice == "!done":
-            print(accumulated)
+            with open("output.md", "w", encoding="utf-8") as file:
+                file.write(accumulated)
             break
 
         if user_choice not in valid:
