@@ -10,18 +10,18 @@ def markdown_editing():
     }
 
     def ordered_list(number_of_rows):
-        ordered_formated_list = []
+        ordered_formatted_list = []
         for i in range(number_of_rows):
             elementi = input(f"Row #{i + 1}: ")
-            ordered_formated_list.append(f"{i + 1}. {elementi}")
-        return "\n".join(ordered_formated_list)
+            ordered_formatted_list.append(f"{i + 1}. {elementi}")
+        return "\n".join(ordered_formatted_list)
 
     def unordered_list(number_of_rows):
-        unordered_formated_list = []
+        unordered_formatted_list = []
         for i in range(number_of_rows):
             elementi = input(f"Row #{i + 1}: ")
-            unordered_formated_list.append(f"- {elementi}")
-        return "\n".join(unordered_formated_list)
+            unordered_formatted_list.append(f"- {elementi}")
+        return "\n".join(unordered_formatted_list)
 
     def plain(text):
         return text
@@ -53,7 +53,6 @@ def markdown_editing():
             help_printing()
             continue
 
-
         if user_choice == "!done":
             with open("output.md", "w", encoding="utf-8") as file:
                 file.write(accumulated)
@@ -74,7 +73,11 @@ def markdown_editing():
 
         elif user_choice == "header":
             while True:
-                level = int(input("Enter header level: "))
+                try:
+                    level = int(input("Enter header level: "))
+                except ValueError:
+                    print("Enter a whole number from 1 to 6.")
+                    continue
                 if 1 <= level <= 6:
                     break
                 print("The level should be within the range of 1 to 6")
@@ -94,7 +97,11 @@ def markdown_editing():
 
         elif user_choice == "ordered-list":
             while True:
-                number_of_rows = int(input("Enter number of rows: "))
+                try:
+                    number_of_rows = int(input("Enter number of rows: "))
+                except ValueError:
+                    print("Enter a whole number greater than 0.")
+                    continue
                 if number_of_rows < 1:
                     print("The number of rows should be greater than 0")
                 else:
@@ -103,7 +110,11 @@ def markdown_editing():
 
         elif user_choice == "unordered-list":
             while True:
-                number_of_rows = int(input("Enter number of rows: "))
+                try:
+                    number_of_rows = int(input("Enter number of rows: "))
+                except ValueError:
+                    print("Enter a whole number greater than 0.")
+                    continue
                 if number_of_rows < 1:
                     print("The number of rows should be greater than 0")
                 else:
